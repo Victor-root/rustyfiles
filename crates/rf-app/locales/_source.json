@@ -15207,5 +15207,17 @@
   "key": "Liste düzeninde de küçük resim göster",
   "tr": "Liste düzeninde de küçük resim göster",
   "en": "Show thumbnails in the List layout too"
+ },
+ {
+  "id": "813350b7",
+  "key": "Kullanıcı klasörleri",
+  "tr": "Kullanıcı klasörleri",
+  "en": "User folders"
+ },
+ {
+  "id": "a2134cbb",
+  "key": "Masaüstü, İndirilenler, Belgeler, Resimler, Müzik ve Videolar sabitlenenlerden ayrı, kendi bölümlerinde",
+  "tr": "Masaüstü, İndirilenler, Belgeler, Resimler, Müzik ve Videolar sabitlenenlerden ayrı, kendi bölümlerinde",
+  "en": "Desktop, Downloads, Documents, Pictures, Music and Videos in a section of their own, apart from the pinned folders"
  }
 ]
