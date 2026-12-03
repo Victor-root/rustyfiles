@@ -298,10 +298,10 @@ pub(crate) fn sw(id: &'static str, p: &Palette, on: bool, set: fn(&mut Settings,
 }
 
 /// A button showing the current value; clicking opens the choices in our menu.
-/// The five size steps of the list's rows or of the grid's tiles, by their height in pixels (names like "Medium" read as other
+/// The size steps of the list's rows or of the grid's tiles, by their height in pixels (names like "Medium" read as other
 /// things in some languages: "Orta" had become "Fair"); the default step is marked.
-fn size_steps(px: [f32; 5], default: u8) -> Vec<(u8, String)> {
-    (0..5u8)
+fn size_steps<const N: usize>(px: [f32; N], default: u8) -> Vec<(u8, String)> {
+    (0..N as u8)
         .map(|i| {
             let mut label = format!("{} px", px[i as usize] as u32);
             if i == default {
@@ -1269,6 +1269,13 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         t!("Çift bölmede her bölmenin yolu"),
         Some(t!("Her bölmenin üstünde kendi klasörünün yolu durur; adres çubuğu yalnızca etkin bölmeninkini gösterir")),
         sw("dual-paths", p, s.dual_pane_paths, |s, v| s.dual_pane_paths = v),
+    ));
+    v.push(card(
+        p,
+        L::Columns2,
+        t!("Çift bölmede sekmede iki bölmenin klasörü"),
+        Some(t!("Çift bölmeli sekme başlığında her iki bölmenin klasörünü gösterir (sol bölme önce); etkin bölmenin kısmı vurgulanır")),
+        sw("dual-tab-titles", p, s.dual_pane_tab_titles, |s, v| s.dual_pane_tab_titles = v),
     ));
     v.push(card(
         p,
